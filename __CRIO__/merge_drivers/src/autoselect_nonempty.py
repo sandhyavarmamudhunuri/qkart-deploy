@@ -24,7 +24,7 @@ def process_conflict(ours, theirs):
     If both sections are non-empty, return None to preserve the conflict."""
     ours_nonempty = is_non_empty(ours)
     theirs_nonempty = is_non_empty(theirs)
-    
+
     if ours_nonempty and theirs_nonempty:
         return None, None  # Signal to preserve the original conflict
     elif ours_nonempty:
@@ -73,7 +73,7 @@ def main():
     try:
         with open(merged_file, 'r') as f:
             lines = f.readlines()
-            
+
     except Exception as e:
         logging.error(f"Failed to read merged file: {merged_file}. Error: {e}")
         sys.exit(1)
@@ -95,7 +95,7 @@ def main():
                 current_theirs = []
             else:
                 output.append(line)
-        
+
         elif state == 'in_ours':
             if line.startswith('||||||| base'):
                 state = 'in_base'
@@ -107,12 +107,12 @@ def main():
                     logging.error("Encountered nested conflict marker in 'ours' section. Aborting.")
                     sys.exit(1)
                 current_ours.append(line)
-        
+
         elif state == 'in_base':
             if line.startswith('======'):
                 state = 'in_theirs'
                 # logging.info(f"State changed to: {state}")
-        
+
         elif state == 'in_theirs':
             if line.startswith('>>>>>>> theirs'):
                 # End of conflict - process sections
