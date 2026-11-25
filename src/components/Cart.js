@@ -8,8 +8,6 @@ import { Button, IconButton, Stack } from "@mui/material";
 import { Box } from "@mui/system";
 import React from "react";
 import { useHistory } from "react-router-dom";
-import "./Cart.css";
-
 export const generateCartItemsFrom = (cartData, productsData) => {
   if (!cartData || !productsData) return [];
   const cartItems = [];
