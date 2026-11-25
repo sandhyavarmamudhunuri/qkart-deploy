@@ -26,7 +26,14 @@ const Header = ({ children, hasHiddenAuthButtons }) => {
       {children}
 
       {hasHiddenAuthButtons ? (
-        <></>
+        <Button
+          className="explore-button"
+          startIcon={<ArrowBackIcon />}
+          variant="text"
+          onClick={() => history.push("/")}
+        >
+          Back to explore
+        </Button>
       ) : username ? (
         <Stack direction="row" spacing={2} alignItems="center">
           <Avatar alt={username} src="avatar.png" />
