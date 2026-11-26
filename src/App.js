@@ -1,4 +1,3 @@
-
 import Register from "./components/Register";
 import ipConfig from "./ipConfig.json";
 import { Route, Switch } from "react-router-dom";
