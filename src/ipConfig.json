@@ -1,5 +1,5 @@
 {
-  "workspaceIp": "13.126.56.88",
-  "backendEndpoint": "http://13.126.56.88:8082/api/v1",
-  "frontendEndpoint": "http://13.126.56.88:8081"
+  "workspaceIp": "13.233.141.5",
+  "backendEndpoint": "http://13.233.141.5:8082/api/v1",
+  "frontendEndpoint": "http://13.233.141.5:8081"
 }
